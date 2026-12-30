@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RootNamespace>RidgeLine.PublicApi</RootNamespace>
+    <RootNamespace>Ridgeline.PublicApi</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
