@@ -1,52 +1,55 @@
-﻿<!DOCTYPE html>
+@{
+    const int cartQuantity = 2;
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Web</title>
-    <script type="importmap"></script>
+    <title>@ViewData["Title"] - ridgeline</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/Web.styles.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">Web</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
+        <nav class="navbar bg-white border-bottom py-4">
+            <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <a class="navbar-brand m-0 fw-semibold" asp-area="" asp-page="/Index">ridgeline</a>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a class="nav-link navbar-icon-link position-relative d-inline-flex p-0" href="#" aria-label="Shopping cart with @cartQuantity items">
+                        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6" />
+                            <circle cx="10" cy="21" r="1" />
+                            <circle cx="18" cy="21" r="1" />
+                        </svg>
+                        @if (cartQuantity > 0)
+                        {
+                            <span class="badge rounded-pill cart-quantity-badge position-absolute top-0 start-100 translate-middle">@cartQuantity</span>
+                        }
+                    </a>
+                    <a class="nav-link navbar-icon-link p-0" href="#" aria-label="Your account">
+                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21a8 8 0 0 1 16 0" />
+                        </svg>
+                    </a>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - Web - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    <main class="container-xl py-4 py-md-5" role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer border-top py-4">
+        <div class="container-xl text-center small text-muted">
+            &copy; 2027 ridgeline. All rights reserved.
         </div>
     </footer>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
