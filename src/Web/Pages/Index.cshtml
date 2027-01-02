@@ -1,4 +1,5 @@
 @page
+@model IndexModel
 @{
     ViewData["Title"] = "Outdoor essentials";
 }
@@ -12,32 +13,23 @@
 @section FullWidthFilters {
     <section class="bg-light py-3" aria-label="Product filters">
         <div class="container-xl">
-            <form class="mb-0" aria-label="Filter products">
+            <form class="mb-0" aria-label="Filter products" method="get">
                 <div class="row g-3 align-items-center">
                     <div class="col-12 col-md-3">
                         <div class="form-floating">
-                            <select id="brand-filter" class="form-select">
-                                <option selected>All brands</option>
-                                <option>Ridgeline</option>
-                                <option>Alpine Works</option>
-                                <option>Trailcraft</option>
-                            </select>
+                            <select asp-for="@Model.VM.Brand" asp-items="@Model.VM.Brands" class="form-select"></select>
                             <label for="brand-filter">Brand</label>
                         </div>
                     </div>
                     <div class="col-12 col-md-3">
                         <div class="form-floating">
-                            <select id="category-filter" class="form-select">
-                                <option selected>All categories</option>
-                                <option>Jackets</option>
-                                <option>Fleece</option>
-                                <option>Base layers</option>
-                            </select>
+                            <select asp-for="@Model.VM.Category" asp-items="@Model.VM.Categories"
+                                    class="form-select"></select>
                             <label for="category-filter">Category</label>
                         </div>
                     </div>
                     <div class="col-12 col-md-auto d-grid d-md-flex">
-                        <button type="button" class="btn btn-primary px-4 py-3">Apply filters</button>
+                        <button type="submit" class="btn btn-primary px-4 py-3">Apply filters</button>
                     </div>
                 </div>
             </form>
@@ -55,8 +47,7 @@
         <div class="col">
             <a class="card h-100 product-card text-body text-decoration-none" href="/products/1">
                 <div class="product-image-area ratio ratio-1x1">
-                    <img src="/images/products/1.png" class="object-fit-contain"
-                         alt="Men's Alpine Hardshell Jacket" />
+                    <img src="/images/products/1.png" class="object-fit-contain" alt="Men's Alpine Hardshell Jacket" />
                 </div>
                 <div class="card-body p-3">
                     <h3 class="h6 card-title product-card-title mb-1">Men's Alpine Hardshell Jacket</h3>
@@ -67,8 +58,7 @@
         <div class="col">
             <a class="card h-100 product-card text-body text-decoration-none" href="/products/2">
                 <div class="product-image-area ratio ratio-1x1">
-                    <img src="/images/products/2.png" class="object-fit-contain"
-                         alt="Women's Storm Hardshell Jacket" />
+                    <img src="/images/products/2.png" class="object-fit-contain" alt="Women's Storm Hardshell Jacket" />
                 </div>
                 <div class="card-body p-3">
                     <h3 class="h6 card-title product-card-title mb-1">Women's Storm Hardshell Jacket</h3>
@@ -91,8 +81,7 @@
         <div class="col">
             <a class="card h-100 product-card text-body text-decoration-none" href="/products/4">
                 <div class="product-image-area ratio ratio-1x1">
-                    <img src="/images/products/4.png" class="object-fit-contain"
-                         alt="Stretch Softshell Jacket" />
+                    <img src="/images/products/4.png" class="object-fit-contain" alt="Stretch Softshell Jacket" />
                 </div>
                 <div class="card-body p-3">
                     <h3 class="h6 card-title product-card-title mb-1">Stretch Softshell Jacket</h3>
@@ -103,8 +92,7 @@
         <div class="col">
             <a class="card h-100 product-card text-body text-decoration-none" href="/products/5">
                 <div class="product-image-area ratio ratio-1x1">
-                    <img src="/images/products/5.png" class="object-fit-contain"
-                         alt="Breeze Quick-Dry T-Shirt" />
+                    <img src="/images/products/5.png" class="object-fit-contain" alt="Breeze Quick-Dry T-Shirt" />
                 </div>
                 <div class="card-body p-3">
                     <h3 class="h6 card-title product-card-title mb-1">Breeze Quick-Dry T-Shirt</h3>
@@ -115,8 +103,7 @@
         <div class="col">
             <a class="card h-100 product-card text-body text-decoration-none" href="/products/6">
                 <div class="product-image-area ratio ratio-1x1">
-                    <img src="/images/products/6.png" class="object-fit-contain"
-                         alt="Trail Quick-Dry Hiking Pants" />
+                    <img src="/images/products/6.png" class="object-fit-contain" alt="Trail Quick-Dry Hiking Pants" />
                 </div>
                 <div class="card-body p-3">
                     <h3 class="h6 card-title product-card-title mb-1">Trail Quick-Dry Hiking Pants</h3>
@@ -127,8 +114,7 @@
         <div class="col">
             <a class="card h-100 product-card text-body text-decoration-none" href="/products/7">
                 <div class="product-image-area ratio ratio-1x1">
-                    <img src="/images/products/7.png" class="object-fit-contain"
-                         alt="Sun-Protection Windbreaker" />
+                    <img src="/images/products/7.png" class="object-fit-contain" alt="Sun-Protection Windbreaker" />
                 </div>
                 <div class="card-body p-3">
                     <h3 class="h6 card-title product-card-title mb-1">Sun-Protection Windbreaker</h3>
@@ -155,8 +141,8 @@
             <li class="page-item" aria-current="page">
                 <span class="px-2 text-muted">Page <strong class="text-body">1</strong> of <strong
                     class="text-body">2</strong></span>
-            </li>
-            <li class="page-item"><a class="page-link" href="#">Next</a></li>
-        </ul>
-    </nav>
-</section>
+                </li>
+                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+        </nav>
+    </section>
