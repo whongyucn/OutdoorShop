@@ -1,5 +1,8 @@
 @{
     const int cartQuantity = 2;
+    var mainSpacing = IsSectionDefined("FullWidthFilters")
+        ? "pt-3 pb-4 pb-md-5"
+        : "py-4 py-md-5";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -8,42 +11,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - ridgeline</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
     <header>
-        <nav class="navbar bg-white border-bottom py-4">
+        <nav class="navbar bg-white border-bottom py-3">
             <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-3">
-                <a class="navbar-brand m-0 fw-semibold" asp-area="" asp-page="/Index">ridgeline</a>
+                <a class="navbar-brand m-0 d-flex flex-column lh-1 text-decoration-none" asp-area="" asp-page="/Index">
+                    <span class="fw-bold fs-4">ridgeline</span>
+                    <span class="small text-uppercase text-secondary mt-1">Outdoor gear</span>
+                </a>
 
-                <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-4">
+                    <div class="dropdown navbar-account-dropdown">
+                        <span class="dropdown-toggle text-body" id="account-menu">
+                            Alex Morgan
+                        </span>
+                        <ul class="dropdown-menu dropdown-menu-end mt-0" aria-labelledby="account-menu">
+                            <li><a class="dropdown-item" href="#">My Account</a></li>
+                            <li><a class="dropdown-item" href="#">My Orders</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" href="#">Logout</a></li>
+                        </ul>
+                    </div>
                     <a class="nav-link navbar-icon-link position-relative d-inline-flex p-0" href="#" aria-label="Shopping cart with @cartQuantity items">
-                        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 8H6" />
-                            <circle cx="10" cy="21" r="1" />
-                            <circle cx="18" cy="21" r="1" />
-                        </svg>
+                        <i class="bi bi-cart3 fs-4" aria-hidden="true"></i>
                         @if (cartQuantity > 0)
                         {
-                            <span class="badge rounded-pill cart-quantity-badge position-absolute top-0 start-100 translate-middle">@cartQuantity</span>
+                            <span class="badge rounded-pill bg-primary text-white cart-quantity-badge position-absolute top-0 start-100 translate-middle">@cartQuantity</span>
                         }
-                    </a>
-                    <a class="nav-link navbar-icon-link p-0" href="#" aria-label="Your account">
-                        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="8" r="4" />
-                            <path d="M4 21a8 8 0 0 1 16 0" />
-                        </svg>
                     </a>
                 </div>
             </div>
         </nav>
     </header>
 
-    <main class="container-xl py-4 py-md-5" role="main">
+    @await RenderSectionAsync("FullWidthBanner", required: false)
+    @await RenderSectionAsync("FullWidthFilters", required: false)
+
+    <main class="container-xl @mainSpacing" role="main">
         @RenderBody()
     </main>
 
-    <footer class="site-footer border-top py-4">
+    <footer class="site-footer bg-light border-top py-4">
         <div class="container-xl text-center small text-muted">
             &copy; 2027 ridgeline. All rights reserved.
         </div>
